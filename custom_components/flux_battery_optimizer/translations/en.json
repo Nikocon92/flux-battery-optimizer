@@ -54,7 +54,8 @@
           "verify_delay_seconds": "Command verification delay",
           "command_tolerance": "Numeric command tolerance",
           "allow_battery_export": "Allow advisory battery-export planning"
-        }
+        },
+        "description": "Configure battery, tariff-window, learning, safety, and optional control-service settings."
       }
     },
     "error": {
@@ -87,7 +88,8 @@
           "operating_mode_entity": "Operating mode select",
           "monitored_device_entities": "Monitored device power sensors (maximum 30)",
           "charge_power_entity": "Charge-power setpoint number"
-        }
+        },
+        "description": "Review the entities used by this optimizer. Changes are saved together with planner settings after the final Submit."
       },
       "settings": {
         "title": "Planner settings",
@@ -119,8 +121,14 @@
           "verify_delay_seconds": "Command verification delay",
           "command_tolerance": "Numeric command tolerance",
           "allow_battery_export": "Allow advisory battery-export planning"
-        }
+        },
+        "description": "Review planner and control settings. Submit to save all entity and planner changes and reload the integration."
       }
+    },
+    "error": {
+      "too_many_devices": "[%key:component::flux_battery_optimizer::config::error::too_many_devices%]",
+      "off_not_below_on": "[%key:component::flux_battery_optimizer::config::error::off_not_below_on%]",
+      "invalid_service": "[%key:component::flux_battery_optimizer::config::error::invalid_service%]"
     }
   },
   "entity": {

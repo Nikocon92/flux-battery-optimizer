@@ -2,6 +2,25 @@
 
 All notable changes are documented here. Versions follow semantic versioning.
 
+## [0.2.5] - 2027-01-01
+
+### Fixed
+
+- Restored **Configure** on current Home Assistant releases by using the
+  Home Assistant-injected options-flow config entry instead of assigning the
+  now read-only `OptionsFlow.config_entry` property.
+- Entity and planner forms now pre-populate the complete saved configuration,
+  retain submitted values when validation fails, and save entity data, options,
+  and a changed entry title together only after the final valid submission.
+- Options-flow validation messages now have native English translations.
+
+### Tests
+
+- Added deterministic Home Assistant API stubs covering options-flow creation,
+  pre-population, validation, deferred persistence, optional values, title
+  updates, and the single-listener reload path without adding Home Assistant as
+  a CI dependency.
+
 ## [0.2.4] - 2027-01-01
 
 ### Added
@@ -39,5 +58,6 @@ All notable changes are documented here. Versions follow semantic versioning.
 
 - Initial advisory optimiser prototype.
 
-[0.2.4]: https://github.com/OWNER/flux-battery-optimizer/releases/tag/v0.2.4
-[0.1.0]: https://github.com/OWNER/flux-battery-optimizer/releases/tag/v0.1.0
+[0.2.5]: https://github.com/Nikocon92/flux-battery-optimizer/compare/v0.2.4...main
+[0.2.4]: https://github.com/Nikocon92/flux-battery-optimizer/releases/tag/v0.2.4
+[0.1.0]: https://github.com/Nikocon92/flux-battery-optimizer/releases/tag/v0.1.0

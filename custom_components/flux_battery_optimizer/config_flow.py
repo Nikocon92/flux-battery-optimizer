@@ -7,6 +7,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_NAME
+from homeassistant.core import callback
 from homeassistant.helpers import selector
 
 from .const import (
@@ -168,14 +169,20 @@ class FluxBatteryOptimizerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(step_id="settings", data_schema=_options_schema({}))
 
     @staticmethod
+    @callback
     def async_get_options_flow(config_entry):
-        return FluxBatteryOptimizerOptionsFlow(config_entry)
+        """Return the options flow.
+
+        Home Assistant links the config entry after constructing the flow.  Passing
+        it to the constructor is no longer supported by OptionsFlow.
+        """
+        return FluxBatteryOptimizerOptionsFlow()
 
 
 class FluxBatteryOptimizerOptionsFlow(config_entries.OptionsFlow):
-    def __init__(self, config_entry):
-        self.config_entry = config_entry
-        self._entities: dict[str, Any] | None = None
+    """Edit entity and planner settings for an existing config entry."""
+
+    _entities: dict[str, Any] | None = None
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         if user_input is not None:
@@ -193,6 +200,16 @@ class FluxBatteryOptimizerOptionsFlow(config_entries.OptionsFlow):
             if invalid_key := _invalid_service_key(user_input):
                 return self.async_show_form(step_id="settings", data_schema=_options_schema(user_input), errors={invalid_key: "invalid_service"})
             data = self._entities or dict(self.config_entry.data)
-            self.hass.config_entries.async_update_entry(self.config_entry, data=data)
+            title = data.get(CONF_NAME, DEFAULTS[CONF_NAME])
+            # Entity data and planner options must change together so the existing
+            # update listener sees one complete configuration and reloads once.  The
+            # options manager will receive the same options below and detect no
+            # second change.
+            self.hass.config_entries.async_update_entry(
+                self.config_entry,
+                title=title,
+                data=data,
+                options=user_input,
+            )
             return self.async_create_entry(title="", data=user_input)
         return self.async_show_form(step_id="settings", data_schema=_options_schema(self.config_entry.options))

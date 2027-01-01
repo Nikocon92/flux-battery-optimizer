@@ -66,6 +66,23 @@ After publishing this project at a Git URL:
 
 No third-party Python runtime packages are required beyond Home Assistant.
 
+### Updating
+
+To update an existing installation to **0.2.5**:
+
+- **HACS:** open the integration in HACS, install the 0.2.5 update, and restart
+  Home Assistant when prompted.
+- **Manual:** replace the complete
+  `<home-assistant-config>/custom_components/flux_battery_optimizer` directory
+  with the directory from this version, then restart Home Assistant.
+
+Your existing config entry, entities, and planner options are preserved; do not
+remove and re-add the integration. After Home Assistant restarts, verify that
+the integration reports version 0.2.5, then open **Settings → Devices & services
+→ Flux Battery Optimizer → Configure**. Review both steps and submit the second
+step to save and reload the integration. If a browser still shows the old form,
+refresh the Home Assistant frontend once after the restart.
+
 ## Anker SOLIX XE
 
 For SOLIX XE and XE AC systems, use Anker's official Home Assistant integration: [`anker-charging/ha-anker-solix-official`](https://github.com/anker-charging/ha-anker-solix-official). It supports local Modbus TCP control, operating-mode switching, power setpoints, output control, and approximately five-second telemetry. **Third-Party Controlled** mode gives Home Assistant command priority; enter that mode through the official integration according to Anker's instructions before enabling this optimizer's execution mode.
@@ -123,7 +140,7 @@ If a configured price entity has no recognized interval rows, its current numeri
 | Execution | Disabled |
 | Advisory battery-export planning | Disabled |
 
-Options can be changed from **Settings → Devices & services → Flux Battery Optimizer → Configure**. Changing options reloads the integration and reschedules its local-time callbacks.
+Entities and planner options can be changed from **Settings → Devices & services → Flux Battery Optimizer → Configure**. The two-step form pre-populates the complete saved configuration and does not persist the first step by itself. A valid final submission saves both steps, updates the config-entry title when the name changes, and uses the existing update listener to reload the integration and reschedule its local-time callbacks. A separate **Reconfigure** flow is intentionally not exposed because it would duplicate the same settings beside **Configure**.
 
 ## Output entities
 
