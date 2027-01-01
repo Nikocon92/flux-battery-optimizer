@@ -1,0 +1,31 @@
+optimize_now:
+  name: Optimize now
+  description: Rebuild the advisory plan from current recorder history, forecasts, prices, and SoC.
+  fields:
+    config_entry_id:
+      name: Config entry ID
+      description: Optional entry ID when more than one optimizer is configured.
+      selector:
+        text:
+apply_plan:
+  name: Apply plan
+  description: Apply the current cheap-window target. Refuses writes unless execution mode is explicitly enabled and all control checks pass.
+  fields:
+    config_entry_id:
+      name: Config entry ID
+      selector:
+        text:
+set_advisory_mode:
+  name: Set advisory mode
+  description: Enable or disable advisory-only mode. Disabling advisory mode enables execution and persists that option.
+  fields:
+    config_entry_id:
+      name: Config entry ID
+      selector:
+        text:
+    advisory:
+      name: Advisory only
+      required: true
+      default: true
+      selector:
+        boolean:

@@ -1,0 +1,32 @@
+# Replace entity IDs with those created in your Home Assistant instance.
+title: Flux Battery Plan
+views:
+  - title: Battery plan
+    path: flux-battery
+    icon: mdi:battery-clock
+    cards:
+      - type: entities
+        title: Tonight's recommendation
+        entities:
+          - entity: sensor.flux_battery_optimizer_recommended_05_00_target_soc
+          - entity: sensor.flux_battery_optimizer_required_cheap_window_import
+          - entity: sensor.flux_battery_optimizer_average_charge_power
+          - entity: sensor.flux_battery_optimizer_required_charge_power
+          - entity: sensor.flux_battery_optimizer_forecast_minimum_soc
+          - entity: sensor.flux_battery_optimizer_plan_confidence
+          - entity: sensor.flux_battery_optimizer_expected_import_cost
+          - entity: sensor.flux_battery_optimizer_expected_export_credit
+          - entity: sensor.flux_battery_optimizer_expected_net_cost
+      - type: markdown
+        title: Safety state
+        content: >-
+          {% set e = 'sensor.flux_battery_optimizer_schedule_json' %}
+          **Mode:** {{ 'Advisory only' if state_attr(e, 'advisory_only') else 'EXECUTION ENABLED' }}  
+          **Last plan:** {{ state_attr(e, 'last_plan_at') }}  
+          Full machine-readable schedule: `schedule_json` attribute on {{ e }}.
+      - type: history-graph
+        title: Battery plan outcome
+        hours_to_show: 30
+        entities:
+          - entity: sensor.flux_battery_optimizer_recommended_05_00_target_soc
+          - entity: sensor.flux_battery_optimizer_forecast_minimum_soc

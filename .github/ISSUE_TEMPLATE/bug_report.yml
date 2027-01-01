@@ -1,0 +1,65 @@
+name: Bug report
+description: Report an optimiser, integration, or control-safety problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep execution disabled until any control-related problem is understood.
+        Do not include API keys, access tokens, serial numbers, addresses, or unredacted diagnostics.
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: 0.2.4
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version and installation type
+      placeholder: 2027.1.x, Home Assistant OS
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Operating mode
+      options:
+        - Advisory only
+        - Execution enabled
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: entities
+    attributes:
+      label: Relevant entity types and units
+      description: Redact entity IDs if they contain private names.
+      placeholder: Gross load in W, battery SoC in %, prices in GBP/kWh...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs or diagnostics
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I disabled execution if this report involves battery controls.
+          required: true
+        - label: I removed secrets and private identifiers.
+          required: true

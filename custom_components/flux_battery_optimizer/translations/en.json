@@ -1,0 +1,160 @@
+{
+  "title": "Flux Battery Optimizer",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Entities",
+        "description": "Select forecast, tariff, battery, and load entities. Execution controls are optional while advisory-only.",
+        "data": {
+          "name": "Name",
+          "gross_load_entity": "Gross house load power",
+          "battery_soc_entity": "Battery SoC",
+          "import_price_entity": "Octopus import price",
+          "export_price_entity": "Octopus export price (optional)",
+          "solar_forecast_entities": "Solar forecast entities",
+          "pv_power_entity": "PV power",
+          "pv_energy_entity": "PV energy",
+          "grid_power_entity": "Grid power",
+          "battery_power_entity": "Battery power",
+          "min_soc_entity": "Hard minimum SoC number",
+          "max_soc_entity": "Maximum/target SoC number",
+          "grid_charge_entity": "Grid-charge switch",
+          "operating_mode_entity": "Operating mode select",
+          "monitored_device_entities": "Monitored device power sensors (maximum 30)",
+          "charge_power_entity": "Charge-power setpoint number"
+        }
+      },
+      "settings": {
+        "title": "Planner settings",
+        "data": {
+          "capacity_kwh": "Battery capacity",
+          "reserve_soc_percent": "Planner minimum reserve",
+          "max_charge_kw": "Maximum charge power",
+          "max_discharge_kw": "Maximum discharge power",
+          "charge_efficiency": "Charge efficiency",
+          "discharge_efficiency": "Discharge efficiency",
+          "cheap_start": "Cheap-window start",
+          "cheap_end": "Cheap-window end",
+          "replan_time": "Final replan time",
+          "history_days": "Recorder history days",
+          "stale_minutes": "Maximum input age before writes are refused",
+          "event_on_kw": "Device event on threshold",
+          "event_off_kw": "Device event off threshold",
+          "execution_enabled": "Enable control execution",
+          "charge_mode_option": "Operating-mode charge option",
+          "normal_mode_option": "Operating-mode normal option",
+          "target_soc_service": "Target SoC service (domain.service)",
+          "target_soc_field": "Target SoC value field",
+          "grid_charge_on_service": "Grid-charge enable service",
+          "grid_charge_off_service": "Grid-charge disable service",
+          "mode_service": "Operating-mode service",
+          "mode_field": "Operating-mode value field",
+          "charge_power_service": "Charge-power service",
+          "charge_power_field": "Charge-power value field",
+          "verify_delay_seconds": "Command verification delay",
+          "command_tolerance": "Numeric command tolerance",
+          "allow_battery_export": "Allow advisory battery-export planning"
+        }
+      }
+    },
+    "error": {
+      "too_many_devices": "Select no more than 30 monitored devices.",
+      "off_not_below_on": "The off threshold must be lower than the on threshold.",
+      "invalid_service": "Use a valid domain.service mapping."
+    },
+    "abort": {
+      "already_configured": "Flux Battery Optimizer is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entities",
+        "data": {
+          "name": "Name",
+          "gross_load_entity": "Gross house load power",
+          "battery_soc_entity": "Battery SoC",
+          "import_price_entity": "Octopus import price",
+          "export_price_entity": "Octopus export price (optional)",
+          "solar_forecast_entities": "Solar forecast entities",
+          "pv_power_entity": "PV power",
+          "pv_energy_entity": "PV energy",
+          "grid_power_entity": "Grid power",
+          "battery_power_entity": "Battery power",
+          "min_soc_entity": "Hard minimum SoC number",
+          "max_soc_entity": "Maximum/target SoC number",
+          "grid_charge_entity": "Grid-charge switch",
+          "operating_mode_entity": "Operating mode select",
+          "monitored_device_entities": "Monitored device power sensors (maximum 30)",
+          "charge_power_entity": "Charge-power setpoint number"
+        }
+      },
+      "settings": {
+        "title": "Planner settings",
+        "data": {
+          "capacity_kwh": "Battery capacity",
+          "reserve_soc_percent": "Planner minimum reserve",
+          "max_charge_kw": "Maximum charge power",
+          "max_discharge_kw": "Maximum discharge power",
+          "charge_efficiency": "Charge efficiency",
+          "discharge_efficiency": "Discharge efficiency",
+          "cheap_start": "Cheap-window start",
+          "cheap_end": "Cheap-window end",
+          "replan_time": "Final replan time",
+          "history_days": "Recorder history days",
+          "stale_minutes": "Maximum input age before writes are refused",
+          "event_on_kw": "Device event on threshold",
+          "event_off_kw": "Device event off threshold",
+          "execution_enabled": "Enable control execution",
+          "charge_mode_option": "Operating-mode charge option",
+          "normal_mode_option": "Operating-mode normal option",
+          "target_soc_service": "Target SoC service (domain.service)",
+          "target_soc_field": "Target SoC value field",
+          "grid_charge_on_service": "Grid-charge enable service",
+          "grid_charge_off_service": "Grid-charge disable service",
+          "mode_service": "Operating-mode service",
+          "mode_field": "Operating-mode value field",
+          "charge_power_service": "Charge-power service",
+          "charge_power_field": "Charge-power value field",
+          "verify_delay_seconds": "Command verification delay",
+          "command_tolerance": "Numeric command tolerance",
+          "allow_battery_export": "Allow advisory battery-export planning"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "target_soc_0500": {
+        "name": "Recommended 05:00 target SoC"
+      },
+      "cheap_window_import": {
+        "name": "Required cheap-window import"
+      },
+      "average_charge_power": {
+        "name": "Average charge power"
+      },
+      "required_charge_power": {
+        "name": "Required charge power"
+      },
+      "forecast_min_soc": {
+        "name": "Forecast minimum SoC"
+      },
+      "expected_import_cost": {
+        "name": "Expected import cost"
+      },
+      "expected_export_credit": {
+        "name": "Expected export credit"
+      },
+      "expected_net_cost": {
+        "name": "Expected net cost"
+      },
+      "confidence": {
+        "name": "Plan confidence"
+      },
+      "schedule": {
+        "name": "Schedule JSON"
+      }
+    }
+  }
+}

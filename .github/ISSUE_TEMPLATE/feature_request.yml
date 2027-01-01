@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a new forecast, tariff, device-learning, or control capability
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the household-energy outcome, not only the proposed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: entities
+    attributes:
+      label: Available Home Assistant entities or services
+      description: Include domains, units, and attributes but no credentials or private identifiers.
+  - type: dropdown
+    id: control
+    attributes:
+      label: Does this change write to energy hardware?
+      options:
+        - No, advisory/calculation only
+        - Yes, it changes battery or inverter controls
+        - Unsure
+    validations:
+      required: true
